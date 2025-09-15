@@ -1,26 +1,21 @@
-import { CarrinhoProvider } from "./context/CarrinhoContext";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { CarrinhoProvider } from "./context/CarrinhoContext";
 import Restaurantes from "./pages/Restaurantes/Restaurantes";
 import RestauranteDetalhe from "./pages/Restaurantes/RestauranteDetalhe";
-import Header from "./ComponentesReuti/Header";
+import Carrinho from "./pages/Carrinho/Carrinho";
 
-export default function App() {
+function App() {
   return (
     <CarrinhoProvider>
       <Router>
-        <div className="min-h-screen bg-gray-50">
-          {/* Cabeçalho fixo */}
-          <Header/>
-
-          {/* Rotas */}
-          <main className="pt-16"> {/* espaço para o header */}
-            <Routes>
-              <Route path="/" element={<Restaurantes />} />
-              <Route path="/restaurante/:id" element={<RestauranteDetalhe />} />
-            </Routes>
-          </main>
-        </div>
+        <Routes>
+          <Route path="/" element={<Restaurantes />} />
+          <Route path="/restaurante/:id" element={<RestauranteDetalhe />} />
+          <Route path="/carrinho" element={<Carrinho />} />
+        </Routes>
       </Router>
     </CarrinhoProvider>
   );
 }
+
+export default App;
